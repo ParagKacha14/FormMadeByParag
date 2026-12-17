@@ -1,0 +1,90 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .band { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #hook-label { top: 318px; }
+    #hook-label .w {
+      display: inline-block;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 44px;
+      letter-spacing: 0.08em;
+      color: #8c8c8c;
+      margin: 0 8px;
+    }
+    #hook-ads { top: 300px; }
+    #hook-ads .line {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 62px;
+      color: #111;
+      white-space: nowrap;
+    }
+    #hook-ads .accent { color: #d9406f; position: relative; display: inline-block; }
+    #hook-star { position: absolute; right: -40px; top: -18px; width: 40px; height: 40px; }
+    #hook-big { top: 378px; height: 200px; }
+    #hook-num-wrap { position: relative; display: inline-block; white-space: nowrap; }
+    #hook-num {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 180px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #d9406f;
+    }
+    #hook-pill {
+      display: inline-block;
+      vertical-align: top;
+      margin: 22px 0 0 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+      transform-origin: 20% 50%;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="hook-label" class="band clip" data-start="0" data-duration="3.75">
+      <span class="w">BIG</span><span class="w">BRANDS</span><span class="w">CHARGE</span>
+    </div>
+    <div id="hook-big" class="band clip" data-start="1.9" data-duration="3.72">
+      <div id="hook-num-wrap">
+        <span id="hook-num">+0%</span>
+        <span id="hook-pill">EXTRA</span>
+      </div>
+    </div>
+    <div id="hook-ads" class="band clip" data-start="3.75" data-duration="1.87">
+      <div class="line">just for <span class="accent">celebrity<svg id="hook-star" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#d9406f"/></svg></span> ads</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Label: per-word blur in, then blur out to make room for the reason
+    tl.fromTo("#hook-label .w", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.3, ease: "power2.out" }, 0.3);
+    tl.to("#hook-label .w", { opacity: 0, filter: "blur(8px)", duration: 0.15, stagger: 0.04, ease: "power2.in" }, 3.55);
+
+    // +40%: lands at 1.94, counts on "chaalis percent"
+    tl.fromTo("#hook-num-wrap", { opacity: 0, scale: 1.25, filter: "blur(10px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 1.94);
+    const count = { v: 0 };
+    tl.fromTo(count, { v: 0 }, {
+      v: 40, duration: 0.8, ease: "expo.out",
+      onUpdate: () => { document.querySelector("#hook-num").textContent = "+" + Math.round(count.v) + "%"; }
+    }, 1.94);
+    // EXTRA pill pops on "extra"
+    tl.fromTo("#hook-pill", { opacity: 0, scale: 0.4, rotation: -14 },
+      { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(1.6)" }, 2.74);
+    // Number leaves with the cut
+    tl.to("#hook-num-wrap", { opacity: 0, x: -60, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 5.42);
+
+    // Reason line: blur in on "celebrity ads"
+    tl.fromTo("#hook-ads .line", { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 3.82);
+    tl.fromTo("#hook-star", { scale: 0, rotation: -90, transformOrigin: "50% 50%" },
+      { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 3.82);
+    tl.to("#hook-ads .line", { opacity: 0, x: -60, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 5.42);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

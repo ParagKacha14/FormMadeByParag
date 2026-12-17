@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .band { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #end-block { top: 312px; }
+    #end-a {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 136px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #111;
+      white-space: nowrap;
+    }
+    #end-a .l { display: inline-block; }
+    #end-b {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 72px;
+      color: #d9406f;
+      white-space: nowrap;
+    }
+    #end-badge { width: 70px; height: 70px; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="end-block" class="band clip" data-start="0" data-duration="2.35">
+      <div id="end-a"><span class="l">T</span><span class="l">R</span><span class="l">U</span><span class="l">S</span><span class="l">T</span><span class="l">E</span><span class="l">D</span></div>
+      <div id="end-b"><span id="end-by">by India</span><svg id="end-badge" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#d9406f"/><path id="end-tick" d="M20 36 L31 47 L51 25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // TRUSTED: letters a frame apart on "trusted"
+    tl.fromTo("#end-a .l", { opacity: 0, y: 50, filter: "blur(8px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, stagger: 0.033, ease: "expo.out" }, 0.05);
+    tl.fromTo("#end-by", { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.35);
+    // Badge pops on "India"
+    tl.fromTo("#end-badge", { scale: 0, transformOrigin: "50% 50%" },
+      { scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 1.17);
+    tl.fromTo("#end-tick", { strokeDasharray: 60, strokeDashoffset: 60 },
+      { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 1.27);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

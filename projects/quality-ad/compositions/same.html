@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .band { position: absolute; left: 120px; width: 768px; text-align: center; }
+    #same-block { top: 318px; }
+    #same-a {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #111;
+      white-space: nowrap;
+    }
+    #same-b {
+      margin-top: 18px;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 88px;
+      line-height: 1.05;
+      color: #111;
+      white-space: nowrap;
+    }
+    #same-b .w { display: inline-block; margin: 0 10px; }
+    #same-b .accent { color: #d9406f; }
+  </style>
+  <div id="root" data-composition-id="same" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div id="same-block" class="band clip" data-start="0" data-duration="2.6">
+      <div id="same-a">Same quality.</div>
+      <div id="same-b"><span class="w">Zero</span><span class="w accent">dikhawa.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "Wahi quality" — whole line blurs in
+    tl.fromTo("#same-a", { opacity: 0, filter: "blur(10px)", scale: 1.06 },
+      { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.22, ease: "expo.out" }, 0.15);
+    // "bina kisi dikhawe ke" — per word, grey to ink
+    tl.fromTo("#same-b .w", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.55, ease: "power2.out" }, 1.0);
+    tl.to("#same-block > div", { opacity: 0, filter: "blur(10px)", duration: 0.16, stagger: 0.03, ease: "power2.in" }, 2.4);
+    window.__timelines["same"] = tl;
+  </script>
+</template>
